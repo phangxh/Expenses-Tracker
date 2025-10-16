@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Expenses Tracker</title>
+
+        <link rel="stylesheet" href="tracker.css">
+        
+        <!--Google Fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=Dosis:wght@200..800&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <!--font-family: "Dosis", sans-serif;-->
+
+        <!--Google icon-->  
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,100,0,-25&
+        icon_names=check,close,fork_spoon,directions_car,attractions,featured_seasonal_and_gifts,grocery,request_quote" rel="stylesheet" />
+
+
+    </head>
+
+    <body>
+
+        <div class="header-container">
+            <h1 class="month">It's April</h1>
+        </div>
+
+        <div class="total-container">
+            <p class="total">total:</p>
+            <h2 class="total-amount"></h2>
+        </div>
+
+        <div class="overview">
+
+            <div class="category-expenses">
+                <div class="category">
+                    <span class="material-symbols-outlined">fork_spoon</span>
+                    <p class="category-name food">Food</p>
+                    <p class="food-amount"></p>
+                </div>
+
+                <div class="category">
+                    <span class="material-symbols-outlined">directions_car</span>
+                    <p class="category-name car">Car</p>
+                    <p class="car-amount"></p>
+                </div>
+
+                <div class="category">
+                    <span class="material-symbols-outlined">featured_seasonal_and_gifts</span>
+                    <p class="category-name gift">Gift</p>
+                    <p class="gift-amount"></p>
+                </div>
+
+                <div class="category">
+                    <span class="material-symbols-outlined">attractions</span>
+                    <p class="category-name entertainment">Entertainment</p>
+                    <p class="entertainment-amount"></p>
+                </div>
+
+                <div class="category">
+                    <span class="material-symbols-outlined">grocery</span>
+                    <p class="category-name groceries">Groceries</p>
+                    <p class="grocery-amount"></p>
+                </div>
+
+                <div class="category">
+                    <span class="material-symbols-outlined">request_quote</span>
+                    <p class="category-name bills">Bills</p>
+                    <p class="bills-amount"></p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="add-container">
+            <button class="add-btn">+</button>
+        </div>
+
+        <div class="input-container">
+            <h4 class="input-title">Add new expenses...</h4>
+
+            <select name="category" class="input-category">
+                    <option value="" disabled selected hidden>Category</option>
+                    <option value="food">Food </option>
+                    <option value="car">Car</option>
+                    <option value="gift">Gift</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="bills">Bills</option>
+            </select>
+
+            <input type="date" class="input-date">
+
+            <input type="number" class="input-amount" placeholder="Amount (RM)">
+
+            <input type="text" class="input-desc" placeholder="Description">
+
+            <button class="submit-btn"><span class="material-symbols-outlined">check</span></button>
+            <button class="cancel-btn"><span class="material-symbols-outlined">close</span></button>
+        </div>
+    
+
+        <div class="history">
+
+            
+        </div>
+
+        <script src="tracker.js"></script>
+
+    </body>
+
+</html>

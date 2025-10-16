@@ -1,0 +1,276 @@
+:root{
+    --primary-color: #5cc760;
+    --secondary-color: #49a444;
+    --font-size: 20px;
+    --first-box-width: 300px;
+    
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Dosis", sans-serif;
+}
+
+body{
+    height:100vh;
+    display: grid;
+    grid-template-columns: var(--first-box-width) auto;
+    grid-template-areas: "header add-btn"
+                         "total history"
+                         "overview history" !important;
+}
+
+/*header box*/
+.header-container{
+    grid-area: header;
+    width: 700px;
+    height: 135px;
+    color: var(--secondary-color);
+    padding-left: 10px;
+}
+
+.month{
+    font-size: 80px;
+    text-align: center;
+}
+
+/*total box*/
+.total-container{
+    grid-area: total;
+    width: var(--first-box-width);
+    height: 170px;
+    background-color: var(--primary-color);
+    color: white;
+    position: relative;
+
+    border-radius: 15px;
+}
+
+.total-container .total{
+    font-size: 15px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 15px 15px;
+}
+
+.total-container .total-amount{
+    font-size: 70px;
+    text-align: center;
+    padding: 40px 30px;
+}
+
+/*overview box*/
+.overview {
+    grid-area: overview !important;
+    width: var(--first-box-width) !important;
+    height: 350px !important;
+    padding: 10px 5px;
+    color: var(--secondary-color);
+    height: auto;
+
+    margin: 10px 5px;
+
+}
+
+.category{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.category span {
+    font-size: 30px;
+    flex-shrink: 0; /* icon won't shrink */
+}
+
+.category-name {
+    flex-shrink: 0; /* name won't shrink */
+}
+
+.category :is(.food-amount, .car-amount, .grocery-amount, .entertainment-amount, .gift-amount, .bills-amount) {
+    margin-left: auto; /* pushes to the right */
+    text-align: right;
+}
+
+/*add button*/
+.add-btn{
+    grid-area: add-btn;
+    width: 300px;
+    height: 100px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 60px;
+    font-size: 70px;
+    margin-top: 20px;
+    cursor: pointer;
+
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+/* input container */
+.input-container{
+    background-color: white;
+    box-shadow: 0px 0px 3px var(--primary-color);
+    border-radius: 15px;
+
+    width: 400px;
+    height: auto;
+    padding: 10px;
+
+    display: none;
+    gap:15px;
+    grid-template-areas:
+    "title title"
+    "category date"
+    "amount desc"
+    "submit cancel";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
+
+    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    transition: opacity 0.3s ease-in-out forwards;
+
+  
+}
+
+.input-container.active{
+      animation: popUp 0.3s ease-in-out;
+}
+
+@keyframes popUp {
+  0% {
+    transform: translate(-50%, -50%) scale(0); /*shrink the element to invisible size*/
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1); /*return to original size*/  
+    opacity: 1;
+  }
+}
+
+
+.input-container .input-title{
+    grid-area: title;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.input-category{
+    grid-area: category ;
+}
+
+.input-date{
+    grid-area: date;
+}
+
+.input-amount{
+    grid-area: amount;
+}
+
+.input-desc{
+    grid-area: desc;
+}
+
+.submit-btn{
+    grid-area: submit;
+}
+
+.cancel-btn{
+    grid-area: cancel;
+}
+
+.input-container > * {
+  width: 100%; /* makes sure they stay within their grid cell */
+}
+
+.input-container>input,select,button{
+    width: 120px;
+    padding: none;
+}
+
+
+/*history box*/
+.history{
+    width: 900px;
+    height: 420px;
+    background-color: var(--secondary-color);
+    opacity: 0.9;
+
+    color:white;
+    border-radius: 15px;
+
+    position: absolute;
+    right: 10px;
+    top: 150px;
+
+    padding: 5px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+
+    overflow-x: auto;       /* enable horizontal scroll */
+    white-space: nowrap;    /* keep items in one line */
+    gap: 10px;              /* spacing between boxes */
+    scroll-behavior: smooth; /* optional: smooth scrolling */
+}
+
+.history-list-of-the-day{
+    width: auto;
+    padding: 2px;
+    border-bottom: 2px solid white;
+
+    display: flex;
+    align-items: center;      /* vertically center icon and text block */
+    gap: 15px;                /* space between icon and text */
+}
+
+.history-item{
+    width: auto;
+    padding: 10px;
+
+    
+}
+
+.history-list-of-the-day .item-date{
+    font-size: 30px;
+    color: #f3b414;
+}
+
+.history-item :is(.item-category span) {
+  font-size: 30px;
+}
+
+.item-amount{
+    font-weight: bold;
+    color: var(--white);
+    margin-top: 5px;
+}
+
+.item-category{
+    flex-shrink: 0;           /* keeps icon fixed size */
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;   /* stack desc & amount */
+  line-height: 1.4;
+}
+
+
